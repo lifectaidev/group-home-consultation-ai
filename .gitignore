@@ -1,0 +1,6 @@
+env/
+.streamlit/secrets.toml
+.env
+*.json
+.env
+.DS_Store

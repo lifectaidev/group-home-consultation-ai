@@ -1,0 +1,10 @@
+openai
+streamlit
+pandas
+openpyxl
+python-dotenv
+gspread
+google-auth
+flask
+line-bot-sdk
+pytz
