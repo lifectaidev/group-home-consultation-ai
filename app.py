@@ -1,4 +1,5 @@
 import json
+import re
 import requests
 import streamlit as st
 import pandas as pd
@@ -426,7 +427,6 @@ elif st.session_state.step == "phone":
         submitted_phone = st.form_submit_button("送信")
 
     if submitted_phone:
-        import re
         if not phone_input:
             st.error("電話番号を入力してください。")
         elif not re.fullmatch(r"[\d\-]+", phone_input):
@@ -642,9 +642,13 @@ elif st.session_state.step == "hearing":
         filtered_df = df.copy()
 
     #.エリアで絞る
-        if st.session_state.area:
+        # 「名古屋市（港区）」→「港区」のように括弧内を取り出して比較する。
+        # 括弧がない「一宮市」などはそのまま使う。「どこでも可能」は絞り込まない。
+        if st.session_state.area and st.session_state.area != "どこでも可能":
+            m = re.search(r"[（(]([^）)]+)[）)]", st.session_state.area)
+            area_key = m.group(1) if m else st.session_state.area
             filtered_df = filtered_df[
-                filtered_df["エリア"].str.contains(st.session_state.area, na=False)
+                filtered_df["エリア"].str.contains(area_key, na=False)
             ]
 
         facility_data = filtered_df.to_string()
